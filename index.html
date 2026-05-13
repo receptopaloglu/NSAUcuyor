@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Pegasus Flyer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="480" height="640"></canvas>
+
+        <!-- Ana Menü -->
+        <div id="screen-menu" class="screen active">
+            <div class="logo-wrap">
+                <div class="logo-plane">
+                    <img id="logo-img" src="assets/sprites/logo.png" alt=""
+                         onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='inline'">
+                    <span id="logo-fallback" style="display:none">✈</span>
+                </div>
+                <h1 class="logo-title">PEGASUS<br><span>FLYER</span></h1>
+            </div>
+            <div class="menu-actions">
+                <div id="top-score-text" class="top-score-text"></div>
+                <button id="btn-start" class="btn btn-primary">OYUNA BAŞLA</button>
+                <button id="btn-leaderboard" class="btn btn-secondary">SKOR TABLOSU</button>
+            </div>
+            <!-- Ayarlar butonu (sağ alt köşe) -->
+            <button id="btn-settings" class="btn-settings" title="Yönetici Paneli">⚙</button>
+        </div>
+
+        <!-- Kullanıcı Adı Ekranı -->
+        <div id="screen-username" class="screen">
+            <div class="modal">
+                <h2>OYUNCU ADI</h2>
+                <p class="hint">Yalnızca harf ve rakam · 2–16 karakter</p>
+                <input id="input-username" type="text" maxlength="16"
+                    placeholder="Kullanıcı adın" autocomplete="off" spellcheck="false">
+                <div id="username-error" class="error-text" aria-live="polite"></div>
+                <button id="btn-username-start" class="btn btn-primary">BAŞLA</button>
+                <button id="btn-username-back" class="btn btn-ghost">GERİ</button>
+            </div>
+        </div>
+
+        <!-- Oyun Sonu -->
+        <div id="screen-gameover" class="screen gameover-overlay">
+            <div class="gameover-box">
+                <h2>OYUN BİTTİ</h2>
+                <p class="gameover-player" id="gameover-player"></p>
+                <p class="gameover-score" id="gameover-score"></p>
+                <button id="btn-retry" class="btn btn-primary">TEKRAR DENE</button>
+                <button id="btn-menu" class="btn btn-ghost">ANA MENÜ</button>
+            </div>
+        </div>
+
+        <!-- Skor Tablosu -->
+        <div id="screen-leaderboard" class="screen">
+            <div class="leaderboard-wrap">
+                <h2>🏆 SKOR TABLOSU</h2>
+                <div id="scores-list" class="scores-list"></div>
+                <button id="btn-leaderboard-back" class="btn btn-ghost">GERİ</button>
+            </div>
+        </div>
+
+        <!-- Şifre Ekranı -->
+        <div id="screen-password" class="screen">
+            <div class="modal">
+                <h2>🔒 YÖNETİCİ</h2>
+                <p class="hint">Erişim şifrenizi girin</p>
+                <input id="input-password" type="password" maxlength="10"
+                    placeholder="••••" autocomplete="off">
+                <div id="password-error" class="error-text" aria-live="polite"></div>
+                <button id="btn-password-submit" class="btn btn-primary">GİRİŞ</button>
+                <button id="btn-password-back" class="btn btn-ghost">GERİ</button>
+            </div>
+        </div>
+
+        <!-- Admin Paneli -->
+        <div id="screen-admin" class="screen">
+            <div class="admin-wrap">
+                <h2>⚙ YÖNETİCİ PANELİ</h2>
+                <button id="btn-reset-all" class="btn btn-danger">🗑 TABLOYU SIFIRLA</button>
+                <div id="admin-scores-list" class="scores-list admin-list"></div>
+                <button id="btn-admin-back" class="btn btn-ghost">GERİ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/background.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/pipes.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
